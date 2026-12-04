@@ -4,7 +4,7 @@ require_relative 'integration_helper'
 
 module OctocatalogDiff
   class Spec
-    def self.hiera5?(puppet_version = ENV['PUPPET_VERSION'])
+    def self.hiera5?(puppet_version = ENV['PUPPET_VERSION'] || Gem.loaded_specs['openvox']&.version&.to_s)
       if puppet_version.nil?
         raise 'Unable to determine Puppet version used for this test.'
       end

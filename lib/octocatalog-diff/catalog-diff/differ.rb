@@ -418,6 +418,13 @@ module OctocatalogDiff
           return ignore_match_true(hsh, rule)
         end
 
+        # A multi-line ignore: every condition in the array must match (AND)
+        if rule[:attr].is_a?(Array)
+          return rule[:attr].all? do |cond|
+            ignore_match?(rule.merge(attr: cond), diff_type, hsh, old_val, new_val)
+          end
+        end
+
         # Special 'attributes': Ignore specific diff types (+ add, - remove, ~ and ! change)
         if rule[:attr] =~ /\A[\-\+~!]+\Z/
           return ignore_match_true(hsh, rule) if rule[:attr].include?(diff_type)
